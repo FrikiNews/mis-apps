@@ -50,3 +50,4 @@ form{padding:20px 18px 24px;display:grid;gap:16px}
 #note{background:var(--ink);color:var(--bg);font-size:14px}#note p{padding-block:10px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hero{padding-top:env(safe-area-inset-top,0px)}#note:not([hidden]){padding-top:env(safe-area-inset-top,0px)}#note:not([hidden])~#app .hero{padding-top:0}
+button.t[data-act=form]:not(.plan)::after{content:"Editar";display:block;font-size:14px;font-weight:500;color:var(--mute);text-decoration:underline;text-underline-offset:3px}

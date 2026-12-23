@@ -31,7 +31,8 @@ resumen(){const l=inMonth(month()),i=sum(l.filter(x=>x.type==='in')),outs=l.filt
   const soon=ds.filter(p=>diff(p.next,today())<=30);
   return hero('Mis finanzas',monthNav(),`<p style="margin-top:16px">${now?'Te queda este mes':'Balance del mes'}</p><p class="big">${$$(i-o)}</p>${now&&pen?`<p>${$$(i-o-pen)} después de los pagos pendientes del mes</p>`:''}<div class="duo"><span>Ingresos<b class="num">${$$(i)}</b></span><span>Gastos<b class="num">${$$(o)}</b></span></div><div class="row">${fb('mov','Agregar gasto','out','btn')}${fb('mov','Agregar ingreso','in','btn alt')}</div>`)+
   `<main class="wrap two"><section><div class="hd"><h2>Próximos 30 días</h2>${fb('pay','Agregar pago','','btn alt sm')}</div>${soon.map(dueRow).join('')||empty('Agrega tu tarjeta y tus suscripciones con su fecha límite, y aquí verás qué vence primero.')}</section>
-  <section><div class="hd"><h2>En qué se fue</h2></div>${cats.map(([c,v])=>`<div class="cat"><span>${esc(c)}</span><span class="num">${$$(v)}</span><div class="bar"><i style="width:${v/cats[0][1]*100}%"></i></div></div>`).join('')||empty('Sin gastos registrados en este mes.')}</section></main>`},
+  <section><div class="hd"><h2>En qué se fue</h2></div>${cats.map(([c,v])=>`<div class="cat"><span>${esc(c)}</span><span class="num">${$$(v)}</span><div class="bar"><i style="width:${v/cats[0][1]*100}%"></i></div></div>`).join('')||empty('Sin gastos registrados en este mes.')}</section>
+  ${l.length?`<section class="full"><div class="hd"><h2>Últimos movimientos</h2><button class="btn alt sm" data-act="tab" data-id="movs">Ver todos</button></div>${[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,5).map(movRow).join('')}</section>`:''}</main>`},
 movs(){return hero('Movimientos',monthNav(),`<div class="row" style="margin-top:14px">${fb('mov','Agregar gasto','out','btn')}${fb('mov','Agregar ingreso','in','btn alt')}</div>`)+
   `<main class="wrap"><section><input id="q" type="search" aria-label="Buscar movimientos" placeholder="Buscar por nota o categoría" value="${esc(ui.q)}"><div id="ml" style="margin-top:12px">${movList()}</div></section></main>`},
 pagos(){const ds=due().filter(p=>p.c==='pays'),f={mensual:1,semanal:52/12,quincenal:26/12,anual:1/12,una:0},subs=ds.filter(p=>p.kind==='suscripcion').reduce((s,p)=>s+p.amt*f[p.freq],0),old=all('pays').filter(p=>p.done);
@@ -53,7 +54,7 @@ forms.mov=(id,type)=>{const m=S.movs[id];return{title:m?'Editar movimiento':type
     const o={...(m||{}),id:m?m.id:uid(),type:v.type,amt,cat:v.type==='in'?v.ci:v.co,date:v.date,note:v.note};
     if(!put('movs',o))return false;toast('Guardado')},
   del:m&&(()=>remove('movs',id,'Movimiento eliminado'))}};
-forms.pay=id=>{const p=S.pays[id];return{title:p?'Editar pago':'Nuevo pago',val:p||{kind:'tarjeta',freq:'mensual',next:today(),skip:true},
+forms.pay=id=>{const p=S.pays[id];return{title:p?'Editar pago':'Nuevo pago',val:p?{...p,cut:p.cut||'',amt:p.amt||''}:{kind:'tarjeta',freq:'mensual',next:today(),skip:true},
   fields:[{n:'kind',l:'Tipo',t:'pick',o:KIND},{n:'name',l:'Nombre',p:'Tarjeta de crédito, Spotify…'},{n:'amt',l:'Cantidad',t:'money',p:'0.00',h:'Si cambia cada mes, pon un aproximado o déjala vacía.'},{n:'next',l:'Próxima fecha límite de pago',t:'date'},{n:'freq',l:'Se repite',t:'select',o:FREQ},{n:'cut',l:'Día de corte (opcional)',t:'money',p:'15',if:v=>v.kind==='tarjeta'},{n:'skip',l:'Ya registro mis compras con esta tarjeta como gastos. Así el pago no se cuenta dos veces.',t:'check',if:v=>v.kind==='tarjeta'}],
   save(v){if(!v.name)return'Ponle un nombre.';if(!v.next)return'Elige la fecha límite.';const c=num(v.cut);if(v.kind==='tarjeta'&&v.cut&&(c<1||c>31))return'El día de corte va del 1 al 31.';
     const o={id:p?p.id:uid(),name:v.name,kind:v.kind,amt:Math.max(0,num(v.amt)),next:v.next,freq:v.freq,day:p&&p.next===v.next?p.day:D(v.next).getDate(),cut:v.kind==='tarjeta'?c||0:0,skip:v.kind==='tarjeta'&&v.skip,done:!!(p&&p.done&&p.next===v.next)};
@@ -66,7 +67,7 @@ forms.doPay=id=>{const p=S.pays[id];return{title:'Pagar '+p.name,ok:'Marcar como
     const m={id:uid(),type:'out',amt,cat:CAT[p.kind],date:v.date,note:p.name,skip:!!p.skip,payId:p.id};
     if(!put('movs',m))return false;const n=p.freq==='una'?{...p,done:true}:{...p,next:step(p.next,p.freq,p.day)};put('pays',n);
     toast(n.done?'Pagado':`Pagado. El siguiente es el ${fdate(n.next)}`,()=>{drop('movs',m.id);put('pays',p)})}}};
-forms.debt=id=>{const d=S.debts[id];return{title:d?'Editar deuda':'Nueva deuda',val:d||{dir:'debo'},
+forms.debt=id=>{const d=S.debts[id];return{title:d?'Editar deuda':'Nueva deuda',val:d?{...d,fee:d.fee||''}:{dir:'debo'},
   fields:[{n:'dir',l:'Tipo',t:'pick',o:[['debo','Yo debo'],['deben','Me deben']]},{n:'name',l:'A quién o de qué',p:'Préstamo, laptop, un amigo…'},{n:'total',l:'Cantidad total',t:'money',p:'0.00',h:'Lo que falta hoy por pagar. Los abonos se restan solos.'},{n:'fee',l:'Abono mensual (opcional)',t:'money',p:'0.00'},{n:'next',l:'Próxima fecha de pago (opcional)',t:'date'}],
   save(v){if(!v.name)return'Escribe a quién o de qué es.';if(num(v.total)<=0)return'Escribe la cantidad total.';
     const o={id:d?d.id:uid(),dir:v.dir,name:v.name,total:num(v.total),fee:Math.max(0,num(v.fee)),next:v.next,day:v.next?(d&&d.next===v.next?d.day:D(v.next).getDate()):0};
