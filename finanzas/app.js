@@ -66,9 +66,9 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;
 
 forms.mov=(id,type)=>{const m=S.movs[id];return{title:m?'Editar movimiento':type==='in'?'Nuevo ingreso':'Nuevo gasto',
   focus:m?'':'amt',val:m?{...m,co:m.cat,ci:m.cat}:{type:type||'out',date:today()},
-  fields:[{n:'type',l:'Tipo',t:'pick',o:[['out','Gasto'],['in','Ingreso']]},{n:'amt',l:'Cantidad',t:'money',p:'0.00'},{n:'co',l:'Categoría',t:'pick',o:byUse(OUT,'out'),if:v=>v.type==='out'},{n:'ci',l:'Categoría',t:'pick',o:byUse(IN,'in'),if:v=>v.type==='in'},{n:'note',l:'Nota (opcional)',p:'Tacos con amigos'},{n:'date',l:'Fecha',t:'date'}],
-  save(v){const amt=num(v.amt);if(amt<=0)return'Escribe una cantidad mayor a cero.';if(!(v.type==='in'?v.ci:v.co))return'Elige una categoría.';if(!v.date)return'Elige una fecha.';
-    const o={...(m||{}),id:m?m.id:uid(),type:v.type,amt,cat:v.type==='in'?v.ci:v.co,date:v.date,note:v.note};
+  fields:[{n:'type',l:'Tipo',t:'pick',o:[['out','Gasto'],['in','Ingreso']]},{n:'amt',l:'Cantidad',t:'money',p:'0.00'},{n:'co',l:'Categoría (si no eliges, la deduzco de la nota)',t:'pick',o:byUse(OUT,'out'),if:v=>v.type==='out'},{n:'ci',l:'Categoría (si no eliges, la deduzco de la nota)',t:'pick',o:byUse(IN,'in'),if:v=>v.type==='in'},{n:'note',l:'Nota (opcional)',p:'Tacos con amigos'},{n:'date',l:'Fecha',t:'date'}],
+  save(v){const amt=num(v.amt);if(amt<=0)return'Escribe una cantidad mayor a cero.';if(!v.date)return'Elige una fecha.';
+    const o={...(m||{}),id:m?m.id:uid(),type:v.type,amt,cat:(v.type==='in'?v.ci:v.co)||((v.type==='in'?INR:RULES).find(q=>q[1].test(strip(v.note)))||['Otros'])[0],date:v.date,note:v.note};
     if(!put('movs',o))return false;toast('Guardado')},
   del:m&&(()=>remove('movs',id,'Movimiento eliminado'))}};
 forms.pay=id=>{const p=S.pays[id];return{title:p?'Editar pago':'Nuevo pago',val:p?{...p,cut:p.cut||'',amt:p.amt||''}:{kind:'tarjeta',freq:'mensual',next:today(),skip:true},
