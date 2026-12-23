@@ -85,6 +85,7 @@ forms.restore=(id,j)=>({title:'Restaurar respaldo',ok:'Reemplazar mis datos',val
     replaceAll(j.data).then(()=>{view();toast('Respaldo restaurado',()=>replaceAll(old).then(view))}).catch(failed)}});
 function field(f,v){
   const id='f_'+f.n,x=v??f.d??'';
+  if(f.t==='html')return `<div data-f="${f.n}">${f.html}</div>`;
   if(f.t==='quick')return `<div data-f="${f.n}"><textarea id="${id}" class="qt" aria-label="${f.l}" placeholder="${esc(f.p)}">${esc(x)}</textarea>${f.x||''}<div id="qp" aria-live="polite" style="margin-top:10px"></div></div>`;
   const opt=(o,s)=>{const[a,b,c]=Array.isArray(o)?o:[o,o];return s(a,b,c)};
   let h;
@@ -99,7 +100,7 @@ function field(f,v){
 }
 const exRow=e=>`<div class="x"><input aria-label="Ejercicio" value="${esc(e.name)}" placeholder="Sentadilla"><input aria-label="Series" inputmode="numeric" value="${esc(e.sets??3)}"><input aria-label="Repeticiones" inputmode="numeric" value="${esc(e.reps??10)}"><button type="button" data-act="exDel" aria-label="Quitar ejercicio">✕</button></div>`;
 function gather(){const o={};for(const f of cur.fields){const id='f_'+f.n;
-  o[f.n]=f.t==='check'?$('#'+id).checked:f.t==='pick'?document.querySelector(`[name=${id}]:checked`)?.value??'':f.t==='days'?[...document.querySelectorAll(`[name=${id}]:checked`)].map(e=>+e.value):f.t==='ex'?[...$('#'+id).children].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),sets:Math.min(20,Math.max(1,num(i[1].value)|0)),reps:Math.max(1,num(i[2].value)|0)}}).filter(e=>e.name):$('#'+id).value.trim()}
+  o[f.n]=f.t==='html'?'':f.t==='check'?$('#'+id).checked:f.t==='pick'?document.querySelector(`[name=${id}]:checked`)?.value??'':f.t==='days'?[...document.querySelectorAll(`[name=${id}]:checked`)].map(e=>+e.value):f.t==='ex'?[...$('#'+id).children].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),sets:Math.min(20,Math.max(1,num(i[1].value)|0)),reps:Math.max(1,num(i[2].value)|0)}}).filter(e=>e.name):$('#'+id).value.trim()}
   return o}
 function gate(){const v=gather();for(const f of cur.fields)if(f.if)document.querySelector(`#frm [data-f="${f.n}"]`).hidden=!f.if(v);if(cur.live)cur.live(v)}
 function openForm(key,id,arg,vals){
