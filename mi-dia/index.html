@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ff6a1a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi día">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-180.png">
+<title>Mi día</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110d);--ink:light-dark(#1b120c,#fff3ea);--main:#ff6a1a;--on:#1b0d04;--soft:light-dark(#fff0e6,#2b1f17);--line:light-dark(#f0dfd3,#3b2b20);--edge:light-dark(#96806f,#8a7362);--mute:light-dark(#66554a,#c4afa0);--bad:light-dark(#b3261e,#ff9a8c);--disp:"Barlow Condensed","Arial Narrow",sans-serif;--body:Barlow,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+h2{font-size:28px}h3{font-size:22px}.top h1{font-size:26px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}.wk button{padding:0;font-size:14px;font-weight:600}
+.wk i{display:flex;align-items:flex-end;height:64px;background:#1b0d0426;border-radius:8px;overflow:hidden;margin-bottom:4px}.wk i::after{content:"";width:100%;height:var(--h);background:var(--on)}.wk [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.tick{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--edge);font-size:22px;line-height:1;padding:0;color:transparent}.tick[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+.time{width:52px;flex:none;font-weight:600;font-variant-numeric:tabular-nums}.done b{text-decoration:line-through;opacity:.65}
+.set{display:grid;grid-template-columns:24px 1fr 1fr 44px;gap:8px;align-items:center;padding:4px 0}.set input{text-align:center;font-weight:600}
+.exb{border-top:1px solid var(--line);padding:16px 0}.clock{font-size:clamp(88px,28vw,150px);text-align:center}
+ol{margin:6px 0 0;padding-left:22px}.how{display:grid;gap:18px}svg.ch{width:100%;height:190px;display:block}
+</style></head><body>
+<div id="note" hidden><p class="wrap"></p></div><div id="app"><header class="hero"><div class="wrap"><h1>Mi día</h1></div></header></div>
+<nav class="tabs" aria-label="Secciones">
+<button data-act="tab" data-id="hoy"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7"/></svg>Hoy</button>
+<button data-act="tab" data-id="comidas"><svg viewBox="0 0 24 24"><path d="M5 3v6a2.500 2.500 0 005 0V3M7.500 12v9M17 21V3c-3 2-4 6-4 10h4"/></svg>Comidas</button>
+<button data-act="tab" data-id="gym"><svg viewBox="0 0 24 24"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>Gym</button>
+<button data-act="tab" data-id="foco"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Enfoque</button></nav>
+<div id="toast" role="status" hidden><span></span><button data-act="undo">Deshacer</button></div>
+<dialog id="dlg"><form id="frm" novalidate></form></dialog>
+<script src="base.js"></script><script src="app.js"></script></body></html>
