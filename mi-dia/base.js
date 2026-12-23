@@ -11,6 +11,11 @@ const fdate=(s,o={day:'numeric',month:'short'})=>D(s).toLocaleDateString('es-MX'
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const num=v=>{const n=parseFloat(String(v).replace(/[^\d.-]/g,''));return isFinite(n)?n:0};
+const strip=s=>String(s??'').normalize('NFC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// Línea de texto a la que se le van recortando las partes reconocidas
+class Line{constructor(t){this.t=t.normalize('NFC')}get k(){return strip(this.t)}
+  cut(re){const m=re.exec(this.k);if(m)this.t=this.t.slice(0,m.index)+' '+this.t.slice(m.index+m[0].length);return m}
+  name(){const t=this.t.replace(/[\s"]+/g,' ').replace(/^[\s,.:;*•\-–]+|[\s,:;\-–]+$/g,'').replace(/^(?:(?:de|en|a|al|por|para|pesos|mxn)\s+)+/i,'').replace(/\s+(?:pesos|mxn|de|en|el|a|las|la|los)$/i,'').trim();return t?cap(t):''}}
 const DAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],WEEK=[1,2,3,4,5,6,0];
 
 // ---- Guardado: todo vive en la base de datos local de este dispositivo (IndexedDB)
@@ -48,7 +53,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
 // ---- Respaldo en archivo
 const lastBk=()=>{try{return localStorage.getItem('respaldo-'+APP)}catch(e){return null}};
 function backupBox(){const l=lastBk(),n=COLS.reduce((s,c)=>s+all(c).length,0),old=n>0&&(!l||diff(today(),l)>=14);
-  return `<section class="wrap" style="padding-bottom:30px"><div class="empty"><h2>Respaldo</h2><p>Tus datos solo están en este dispositivo. ${l?`Último respaldo: ${fdate(l,{day:'numeric',month:'long'})}.`:'Todavía no haces ningún respaldo.'}${old?' <b class="late">Te toca hacer uno.</b>':''}</p><div class="row"><button class="btn sm" data-act="bk">Guardar respaldo</button><label class="btn sm" style="cursor:pointer;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)">Restaurar<input type="file" id="bkf" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div></div></section>`}
+  return `<section class="wrap" style="padding-bottom:20px"><div class="empty" style="background:var(--card);border-radius:20px"><h2>Respaldo</h2><p>Tus datos solo están en este dispositivo. ${l?`Último respaldo: ${fdate(l,{day:'numeric',month:'long'})}.`:'Todavía no haces ningún respaldo.'}${old?' <b class="late">Te toca hacer uno.</b>':''}</p><div class="row"><button class="btn sm" data-act="bk">Guardar respaldo</button><label class="btn sm" style="cursor:pointer;background:var(--soft);color:var(--ink);display:grid;place-items:center;position:relative">Restaurar<input type="file" id="bkf" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0"></label></div></div></section>`}
 async function saveBackup(){
   const data={};COLS.forEach(c=>data[c]=all(c));
   const f=new File([JSON.stringify({app:APP,v:1,fecha:today(),data})],`respaldo-${APP}-${today()}.json`,{type:'application/json'});
@@ -80,11 +85,12 @@ forms.restore=(id,j)=>({title:'Restaurar respaldo',ok:'Reemplazar mis datos',val
     replaceAll(j.data).then(()=>{view();toast('Respaldo restaurado',()=>replaceAll(old).then(view))}).catch(failed)}});
 function field(f,v){
   const id='f_'+f.n,x=v??f.d??'';
-  const opt=(o,s)=>{const[a,b]=Array.isArray(o)?o:[o,o];return s(a,b)};
+  if(f.t==='quick')return `<div data-f="${f.n}"><textarea id="${id}" class="qt" aria-label="${f.l}" placeholder="${esc(f.p)}">${esc(x)}</textarea>${f.x||''}<div id="qp" aria-live="polite" style="margin-top:10px"></div></div>`;
+  const opt=(o,s)=>{const[a,b,c]=Array.isArray(o)?o:[o,o];return s(a,b,c)};
   let h;
   if(f.t==='check')return `<label class="ck" data-f="${f.n}"><input type="checkbox" id="${id}" ${x?'checked':''}><span>${f.l}</span></label>`;
   if(f.t==='pick'||f.t==='days'){const o=f.t==='days'?WEEK.map(i=>[i,DAYS[i]]):f.o,ty=f.t==='days'?'checkbox':'radio';
-    return `<div class="f" role="group" aria-label="${f.l}" data-f="${f.n}"><span>${f.l}</span><div class="chips">${o.map(q=>opt(q,(a,b)=>`<label><input type="${ty}" name="${id}" id="${id}_${a}" value="${esc(a)}" ${(f.t==='days'?(x||[]).includes(a):x===a)?'checked':''}>${esc(b)}</label>`)).join('')}</div></div>`}
+    return `<div class="f" role="group" aria-label="${f.l}" data-f="${f.n}"><span>${f.l}</span><div class="chips">${o.map(q=>opt(q,(a,b,c)=>`<label><input type="${ty}" name="${id}" id="${id}_${a}" value="${esc(a)}" ${(f.t==='days'?(x||[]).includes(a):x===a)?'checked':''}>${c||''}${esc(b)}</label>`)).join('')}</div></div>`}
   if(f.t==='ex')return `<div class="f" data-f="${f.n}"><span>${f.l}</span><div class="x sub"><span>Nombre</span><span>Series</span><span>Reps</span></div><div id="${id}">${(x.length?x:[{}]).map(exRow).join('')}</div><button type="button" class="btn alt sm" data-act="exAdd">Agregar ejercicio</button></div>`;
   if(f.t==='select')h=`<select id="${id}">${f.o.map(q=>opt(q,(a,b)=>`<option value="${esc(a)}" ${a===x?'selected':''}>${esc(b)}</option>`)).join('')}</select>`;
   else if(f.t==='area')h=`<textarea id="${id}" placeholder="${esc(f.p||'')}">${esc(x)}</textarea>`;
@@ -95,11 +101,11 @@ const exRow=e=>`<div class="x"><input aria-label="Ejercicio" value="${esc(e.name
 function gather(){const o={};for(const f of cur.fields){const id='f_'+f.n;
   o[f.n]=f.t==='check'?$('#'+id).checked:f.t==='pick'?document.querySelector(`[name=${id}]:checked`)?.value??'':f.t==='days'?[...document.querySelectorAll(`[name=${id}]:checked`)].map(e=>+e.value):f.t==='ex'?[...$('#'+id).children].map(r=>{const i=r.querySelectorAll('input');return{name:i[0].value.trim(),sets:Math.min(20,Math.max(1,num(i[1].value)|0)),reps:Math.max(1,num(i[2].value)|0)}}).filter(e=>e.name):$('#'+id).value.trim()}
   return o}
-function gate(){const v=gather();for(const f of cur.fields)if(f.if)document.querySelector(`#frm [data-f="${f.n}"]`).hidden=!f.if(v)}
+function gate(){const v=gather();for(const f of cur.fields)if(f.if)document.querySelector(`#frm [data-f="${f.n}"]`).hidden=!f.if(v);if(cur.live)cur.live(v)}
 function openForm(key,id,arg,vals){
   const s=forms[key](id,arg);cur={...s,key,id,arg};const v=vals||s.val||{};
   $('#frm').innerHTML=`<div class="top"><h2>${esc(s.title)}</h2><button type="button" data-act="close" aria-label="Cerrar" style="width:44px;font-size:20px">✕</button></div>${s.fields.map(f=>field(f,v[f.n])).join('')}<p class="err" role="alert" hidden></p><div class="row"><button class="btn">${esc(s.ok||'Guardar')}</button>${s.del?'<button type="button" class="del" data-act="formDel">Eliminar</button>':''}</div>`;
-  gate();if(!$('#dlg').open)$('#dlg').showModal();
+  gate();if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;if(s.focus)$('#f_'+s.focus).focus();
 }
 $('#frm').addEventListener('input',()=>cur&&gate());
 $('#frm').addEventListener('submit',e=>{e.preventDefault();const r=cur.save(gather());

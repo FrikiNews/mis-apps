@@ -1,5 +1,5 @@
 // Con internet carga lo más nuevo; sin internet usa la copia guardada.
-const C='finanzas-v1',F=["./", "index.html", "base.css", "fonts.css", "base.js", "app.js", "manifest.webmanifest", "icono-180.png", "inter-latin-400-normal.woff2", "inter-latin-500-normal.woff2", "inter-latin-600-normal.woff2", "inter-latin-700-normal.woff2", "space-grotesk-latin-700-normal.woff2"];
+const C='finanzas-v2',F=["./", "index.html", "base.css", "fonts.css", "base.js", "app.js", "rapida.js", "manifest.webmanifest", "icono-180.png", "figtree-latin-400-normal.woff2", "figtree-latin-500-normal.woff2", "figtree-latin-600-normal.woff2", "figtree-latin-700-normal.woff2", "figtree-latin-800-normal.woff2"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('finanzas-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
