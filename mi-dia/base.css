@@ -70,13 +70,13 @@ main>section,main~section .empty{border:1px solid #ffffff24;border-radius:20px;b
 main~section .empty{background:var(--card)!important}
 h2{font:600 14px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:9px}dialog h2{font:700 27px/1.1 var(--disp);text-transform:none;letter-spacing:0}h3{font-size:22px}.top h1{font-size:28px}
 .big{font-size:clamp(56px,17vw,88px);line-height:.95;letter-spacing:-.01em}
-.btn{border-radius:999px;background:#fff;color:var(--inv);box-shadow:0 0 22px #7dff9759}.btn.alt,.hero .btn.alt{background:#ffffff14;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff2e}
+.btn{border-radius:999px;background:#fff;color:var(--inv);box-shadow:0 0 22px #ffad7d59}.btn.alt,.hero .btn.alt{background:#ffffff14;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff2e}
 .empty{background:#ffffff0d}.chips label,.chip{border-radius:999px;box-shadow:inset 0 0 0 1px #ffffff24}
-.chips label:has(:checked),.chip[aria-pressed=true]{background:#fff;color:var(--inv);box-shadow:0 0 18px #7dff9759}
-.bar i{background:var(--c,linear-gradient(90deg,#7dff97,#fff))}
-.tabs{inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;padding:5px;border:1px solid #ffffff2b;border-radius:28px;background:#0a1713f5;box-shadow:0 12px 40px #000a}
+.chips label:has(:checked),.chip[aria-pressed=true]{background:#fff;color:var(--inv);box-shadow:0 0 18px #ffad7d59}
+.bar i{background:var(--c,linear-gradient(90deg,#ffad7d,#fff))}
+.tabs{inset:auto 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;padding:5px;border:1px solid #ffffff2b;border-radius:28px;background:#160f0bf5;box-shadow:0 12px 40px #000a}
 .tabs button{min-height:54px;border-radius:22px;font-size:12px;gap:2px}.tabs svg{width:21px;height:21px}
-.tabs [aria-current]{background:#fff;color:var(--inv);box-shadow:0 0 20px #7dff9766}
-.tabs .plus{width:50px;height:50px;min-height:50px;border-radius:50%;background:linear-gradient(150deg,#a8ffb8,#3fbf5c);color:#052014;margin:0 3px;box-shadow:0 0 24px #6dff8a73}
-#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));background:#fff;color:var(--inv);border-radius:20px;box-shadow:0 0 30px #7dff9766}
+.tabs [aria-current]{background:#fff;color:var(--inv);box-shadow:0 0 20px #ffad7d66}
+.tabs .plus{width:50px;height:50px;min-height:50px;border-radius:50%;background:linear-gradient(150deg,#ffa672,#ff6f1a);color:#1d1008;margin:0 3px;box-shadow:0 0 24px #ffa36d73}
+#toast{bottom:calc(92px + env(safe-area-inset-bottom,0px));background:#fff;color:var(--inv);border-radius:20px;box-shadow:0 0 30px #ffad7d66}
 #note{background:#fff;color:var(--inv)}dialog{border:1px solid #ffffff2b}select option{background:var(--sheet)}
