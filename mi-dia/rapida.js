@@ -28,7 +28,7 @@ function parseDay(txt){
     if(!name){if(days.length&&!time)ctx=days;else out.push({t:'err',name:x,why:'Falta el nombre'});return}
     out.push({t:'block',name,time,date,days:date?[]:days.length?days:ALL})});
   return out}
-const dl=d=>d.length===7?'todos los días':d.length?WEEK.filter(i=>d.includes(i)).map(i=>DAYS[i]).join(', '):'sin día fijo';
+const dl=d=>d.length===7?'todos los días':d.length===5&&!d.includes(0)&&!d.includes(6)?'Lun a Vie':d.length?WEEK.filter(i=>d.includes(i)).map(i=>DAYS[i]).join(', '):'sin día fijo';
 let qoff=new Set();
 const same=(c,n,f=()=>true)=>all(c).find(o=>strip(o.name)===strip(n)&&f(o));
 function previewDay(v){const l=parseDay(v.txt),n=l.filter((r,i)=>r.t!=='err'&&!qoff.has(i+r.name)).length;$('#frm .row .btn').textContent=n?`Guardar ${n}`:'Guardar';

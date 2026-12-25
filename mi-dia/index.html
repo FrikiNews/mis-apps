@@ -26,7 +26,16 @@ input.bare{border:0!important;background:none!important;padding-inline:0!importa
 .ev{position:absolute;min-height:0;overflow:hidden;text-align:start;padding:3px 6px;border-radius:9px;background:#4f3120;box-shadow:inset 0 0 0 1px #ffffff3d;font-size:13px;line-height:1.15;margin-left:2px}.ev b{display:block;font-weight:600}.ev small{color:#e7d8ce;font-size:12px}.ev.one{background:linear-gradient(150deg,#df5c0e,#7a3208)}.ev.one small{color:#fff}.ev.ok{opacity:.55}.now7 .ev{box-shadow:inset 0 0 0 1px #ffffff80,0 0 12px #ffa36d40}
 .tl{position:absolute;left:0;right:0;height:2px;background:#fff;z-index:2;box-shadow:0 0 8px #ffad7d}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.stats .sub{display:block;line-height:1.25}
-.orb{padding:6px!important}.orb svg{display:block;width:100%;max-width:440px;margin:auto}.orb text{text-anchor:middle;fill:#fff;font:600 13px var(--body);pointer-events:none}.orb .c1{font:700 23px var(--disp);fill:#221209}.orb .c2{font-size:12px;fill:#ecd7c7}.nd{cursor:pointer;outline-offset:4px}.nd circle{fill:#322016;stroke:#ffe0c973;stroke-width:1.500}.nd .pg{fill:none;stroke:#ffb78d;stroke-width:4;stroke-linecap:round}.nd.on circle:first-child{fill:#a9460b;stroke:#fff;filter:drop-shadow(0 0 9px #ffad7d)}
+.orb{padding:6px!important}.orb svg{display:block;width:100%;max-width:440px;margin:auto}.orb text{text-anchor:middle;fill:#fff;font:600 13px var(--body);pointer-events:none}.orb .c1{font:700 23px var(--disp);fill:#221209}.orb .c2{font-size:12px;fill:#ecd7c7}.nd{cursor:pointer;pointer-events:all;outline-offset:4px}.nd circle{fill:#322016;stroke:#ffe0c973;stroke-width:1.500}.nd .pg{fill:none;stroke:#ffb78d;stroke-width:4;stroke-linecap:round}.nd.on circle:first-child{fill:#a9460b;stroke:#fff;filter:drop-shadow(0 0 9px #ffad7d)}
+.nd .dot{fill:#fff;stroke:none;filter:drop-shadow(0 0 5px #ff9a55)}.nd.new circle{fill:#ffffff0d;stroke-dasharray:5 5}.ct{cursor:pointer}
+.mchips{margin:2px 0 8px;padding-block:4px}.mchips .i{width:17px;height:17px}.madd .ask{margin-top:4px}.madd .sub b{color:var(--ink)}.madd .sub button{text-decoration:underline;text-underline-offset:3px;padding:0 6px;color:var(--ink);min-height:34px}
+.mm{padding:14px 3px 20px!important;overflow:hidden}#mapbox{position:relative}#mapbox.in{animation:zin .28s ease-out;transform-origin:50% 60px}@keyframes zin{from{transform:scale(.82);opacity:.2}}
+.wires{position:absolute;inset:0;pointer-events:none}.wires path{fill:none;stroke:#ffd0ae;stroke-width:2;stroke-linecap:round;opacity:.85}.wires .e{stroke-width:1.500;opacity:.6}
+.hub{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;width:116px;height:116px;border-radius:50%;margin:4px auto 26px;padding:8px;background:radial-gradient(#fff 55%,#ffd9bd);color:var(--inv);box-shadow:0 0 0 7px #ff8a3d59,0 0 46px #ff7a26a6}.hub b{font:700 23px/1 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.cols2{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:760px;margin:auto}.L .nl{flex-direction:row-reverse}.L .pill{text-align:end}
+.nb{margin-bottom:10px}.cols2>div>.nb{margin-bottom:20px}.nl{display:flex;align-items:center;gap:5px}.kids{margin-top:9px;display:grid;gap:0}.Rr .kids{padding-left:22px}.L .kids{padding-right:22px}
+.pill{text-align:start;padding:7px 13px;border-radius:17px;min-height:44px;min-width:min-content;background:#2a1a12;box-shadow:inset 0 0 0 1px #ffffff40;line-height:1.2;font-size:15px}.pill b{display:block;font-weight:600;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.pill small{display:block;color:#f0d8c8;font-size:13px}.k1,.k2{padding-inline:10px}.pill.k0{background:linear-gradient(150deg,#d4560f,#8f3608);box-shadow:inset 0 0 0 1px #ffffff73,0 0 14px #ff8a3d40;font-size:16px}.pill.k0 small{color:#ffeadd}.pill.sel{box-shadow:0 0 0 2px #fff,0 0 20px #ff8a3da6}
+.pl{flex:none;width:30px;height:44px;padding:0;font-size:19px;line-height:1;position:relative}.pl::before{content:"";position:absolute;inset:8px 2px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff80;background:#ffffff14}
 .rad{width:100%;max-width:420px;display:block;margin:auto}.rad text{fill:#fff0e6;font:600 14px var(--body)}
 input[type=range]{accent-color:#fff;padding:0!important;border:0!important;background:none!important}
 .li.cur{background:color-mix(in srgb,var(--main) 18%,var(--tile));margin-inline:-10px;padding-inline:10px;border-radius:14px;border-color:transparent}.li.cur+.li{border-color:transparent}
@@ -42,7 +51,7 @@ ol{margin:6px 0 0;padding-left:22px}.how{display:grid;gap:18px}svg.ch{width:100%
 <nav class="tabs" aria-label="Secciones">
 <button data-act="tab" data-id="hoy"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M13 7h7M13 17h7"/></svg>Hoy</button>
 <button data-act="tab" data-id="semana"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>Semana</button>
-<button data-act="tab" data-id="metas"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>Metas</button>
+<button data-act="tab" data-id="mapa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M6.500 6.500l3.300 3.300M17.500 6.500l-3.300 3.300M6.500 17.500l3.300-3.300M17.500 17.500l-3.300-3.300"/></svg>Mapa</button>
 <button class="plus" data-act="form" data-key="quick" aria-label="Captura rápida"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button data-act="tab" data-id="comidas"><svg viewBox="0 0 24 24"><path d="M5 3v6a2.500 2.500 0 005 0V3M7.500 12v9M17 21V3c-3 2-4 6-4 10h4"/></svg>Comidas</button>
 <button data-act="tab" data-id="gym"><svg viewBox="0 0 24 24"><path d="M7 6v12M17 6v12M3 9v6M21 9v6M7 12h10"/></svg>Gym</button>
@@ -50,4 +59,4 @@ ol{margin:6px 0 0;padding-left:22px}.how{display:grid;gap:18px}svg.ch{width:100%
 </nav>
 <div id="toast" role="status" hidden><span></span><button data-act="undo">Deshacer</button></div>
 <dialog id="dlg"><form id="frm" novalidate></form></dialog>
-<script src="base.js"></script><script src="rapida.js"></script><script src="super.js"></script><script src="panel.js"></script><script src="app.js"></script></body></html>
+<script src="base.js"></script><script src="rapida.js"></script><script src="super.js"></script><script src="panel.js"></script><script src="mapa.js"></script><script src="app.js"></script></body></html>
