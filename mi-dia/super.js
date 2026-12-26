@@ -4,7 +4,7 @@ const NADA=/^(?:libre|sobras|recalentado|fuera|nada|ayuno|lo que sea)$|\bcomer f
 const ikey=n=>strip(n).trim().replace(/s$/,'').replace(/e$/,'');
 const items=t=>{const m=new Map();t.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=ikey(x);if(!m.has(k))m.set(k,cap(x))});return[...m.values()]};
 function ingr(dish){
-  const saved=S.platos[ 'p-'+strip(dish)];if(saved)return saved.ing.join(', ');
+  const saved=S.platos[ 'p-'+strip(dish)];if(saved&&saved.ing)return saved.ing.join(', ');
   const out=[];
   dish.split(/,|\+|;|\n|\s+(?:con|y|e)\s+/i).forEach(p=>{const L=new Line(p);
     if(NADA.test(L.k.trim()))return;
@@ -28,6 +28,6 @@ forms.superGen=()=>{sg={ed:{},sel:{},l:[]};return{title:'Súper con mis comidas'
   {n:'d',t:'html',html:'<div><h3 style="margin-bottom:4px">Ingredientes</h3><p class="sub" style="margin-bottom:12px">Corrige lo que haga falta, separado por comas. La próxima vez lo recuerdo.</p><div id="sgd"></div></div>'},
   {n:'l',t:'html',html:'<div><h3>Tu lista</h3><p class="sub" style="margin-bottom:6px">Desmarca lo que ya tienes en casa.</p><div id="sgl"></div></div>'}],
   save(){const l=gather2().filter(r=>r.on);if(!l.length)return'No hay nada marcado para tu lista.';const old=[];
-    for(const[c,o]of[...sg.l.filter(x=>sg.ed[x.k]!==undefined).map(x=>['platos',{id:'p-'+x.k,name:x.n,ing:items(sg.ed[x.k])}]),...l.map((r,i)=>['super',r.e?{...r.e,done:false,n:r.n}:{id:uid()+pad(i),name:r.name,done:false,n:r.n}])]){old.push([c,o.id,S[c][o.id]]);if(!put(c,o))return false}
+    for(const[c,o]of[...sg.l.filter(x=>sg.ed[x.k]!==undefined).map(x=>['platos',{...(S.platos['p-'+x.k]||{}),id:'p-'+x.k,name:x.n,ing:items(sg.ed[x.k])}]),...l.map((r,i)=>['super',r.e?{...r.e,done:false,n:r.n}:{id:uid()+pad(i),name:r.name,done:false,n:r.n}])]){old.push([c,o.id,S[c][o.id]]);if(!put(c,o))return false}
     toast(`${l.length} ${l.length===1?'producto':'productos'} en tu lista`,()=>old.forEach(([c,i,o])=>o?put(c,o):drop(c,i)))}}};
 acts.superGen=()=>all('plan').some(p=>SLOT.some(s=>p[s]))?openForm('superGen'):toast('Primero planea tus comidas de la semana');
